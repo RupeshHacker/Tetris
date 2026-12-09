@@ -1,57 +1,17 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tetris</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<h1>TETRI<span>S</span></h1>
-<div class="game">
-  <div class="side">
-    <div class="panel">
-      <h3>Hold</h3>
-      <canvas id="holdCanvas" width="80" height="80"></canvas>
-    </div>
-    <div class="panel">
-      <h3>Score</h3>
-      <div class="value score" id="score">0</div>
-    </div>
-    <div class="panel">
-      <h3>High Score</h3>
-      <div class="value high" id="highScore">0</div>
-    </div>
-    <div class="panel">
-      <h3>Level</h3>
-      <div class="value" id="level">1</div>
-    </div>
-    <div class="panel">
-      <h3>Lines</h3>
-      <div class="value" id="lines">0</div>
-    </div>
-    <div class="panel hint">
-      <b>←→</b> move &nbsp; <b>↓</b> soft drop<br>
-      <b>↑</b> rotate &nbsp; <b>Space</b> hard drop<br>
-      <b>C</b> hold &nbsp; <b>P</b> pause
-    </div>
-    <div class="btn-row">
-      <button id="pauseBtn">Pause</button>
-      <button id="restartBtn">Restart</button>
-      <button id="themeBtn">Theme</button>
-    </div>
-  </div>
-  <div class="wrap">
-    <canvas id="board" width="300" height="600"></canvas>
-    <div id="message"></div>
-  </div>
-  <div class="side">
-    <div class="panel">
-      <h3>Next</h3>
-      <canvas id="nextCanvas" width="80" height="240"></canvas>
-    </div>
-  </div>
-</div>
-<script src="game.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#11131b" />
+    <meta
+      name="description"
+      content="Play Tetris: a classic block-stacking game with a Material UI interface."
+    />
+    <title>Tetris — Material Edition</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>

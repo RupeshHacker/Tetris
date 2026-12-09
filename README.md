@@ -1,10 +1,10 @@
 # TETRIS
 
-A polished, lightweight Tetris game built with vanilla HTML, CSS, and JavaScript.
+A polished Tetris game built with React, Material UI, and a canvas-based game engine.
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=0A0A0A)
+![React](https://img.shields.io/badge/React-149ECA?style=for-the-badge&logo=react&logoColor=white)
+![Material UI](https://img.shields.io/badge/Material_UI-007FFF?style=for-the-badge&logo=mui&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 
 <p align="center">
   <img src="https://placehold.co/900x560/0d1117/e6edf3?text=TETRIS" alt="Tetris game preview" width="900">
@@ -38,21 +38,15 @@ A polished, lightweight Tetris game built with vanilla HTML, CSS, and JavaScript
 
 ## Run locally
 
-No build tools or dependencies are required.
-
-1. Clone or download this repository.
-2. Open `index.html` in a modern browser.
-
-For a local server, run:
+1. Install [Node.js](https://nodejs.org/).
+2. Install dependencies and start the development server:
 
 ```bash
-# Python 3
-python -m http.server 8000
+npm ci
+npm run dev
 ```
 
-Then visit `http://localhost:8000`.
-
-Alternatively, open the project folder in VS Code and use the Live Server extension.
+Vite prints the local URL after the server starts. To create a production build, run `npm run build`.
 
 ## Deploy with GitHub Pages
 
@@ -65,11 +59,14 @@ manually from the **Actions** tab.
 
 ```text
 .
-|-- .github/workflows/deploy.yml # GitHub Pages deployment workflow
-|-- index.html   # Page structure and game panels
-|-- style.css    # Layout, themes, and visual styling
-|-- game.js      # Game logic, controls, rendering, and scoring
-|-- .gitignore   # Local and generated files excluded from Git
+|-- .github/workflows/deploy.yml # Build and deploy to GitHub Pages
+|-- src/main.jsx # React and Material UI interface
+|-- game.js      # Canvas game engine
+|-- style.css    # Responsive layout and canvas styling
+|-- vite.config.js
+|-- package.json
+|-- package-lock.json
+|-- index.html
 `-- README.md
 ```
 
