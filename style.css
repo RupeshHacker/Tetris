@@ -62,11 +62,6 @@ body {
   color: #80deea;
 }
 
-.edition-chip {
-  letter-spacing: 0.08em;
-  font-weight: 700;
-}
-
 .game-layout {
   display: grid;
   grid-template-areas: 'left board right';
@@ -236,10 +231,6 @@ body {
 
   .brand-title {
     font-size: 2rem !important;
-  }
-
-  .edition-chip {
-    font-size: 0.62rem !important;
   }
 
   .game-layout {

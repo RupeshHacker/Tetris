@@ -377,6 +377,7 @@ export function createGame({
   }
 
   function handleKeyDown(e) {
+    if (e.key.startsWith("Arrow")) e.preventDefault();
     if (e.repeat && ["ArrowLeft", "ArrowRight"].includes(e.key)) return;
     if (gameOver) {
       if (e.key === "Enter") reset();

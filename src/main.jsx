@@ -166,11 +166,6 @@ function App() {
                 TETRIS<span>.</span>
               </Typography>
             </Box>
-            <Chip
-              className="edition-chip"
-              label="MATERIAL EDITION"
-              variant="outlined"
-            />
           </Stack>
 
           <Box className="game-layout">
