@@ -281,12 +281,12 @@ body {
 
   .game-layout {
     grid-template-areas:
-      'board'
-      'left'
-      'right';
-    grid-template-columns: minmax(0, 1fr);
-    max-width: 380px;
+      'board right'
+      'left left';
+    grid-template-columns: minmax(0, 1fr) minmax(96px, 120px);
+    max-width: 420px;
     gap: 12px;
+    align-items: start;
   }
 
   .board-frame {

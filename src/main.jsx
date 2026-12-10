@@ -407,8 +407,14 @@ function App() {
                   <KeyHint keys={["8"]} label="Tetris" />
                   <Divider />
                   <Typography className="scoring-note" variant="caption">
-                    Line-clear points scale with your level. Drop points are
-                    added per row.
+                    High score
+                  </Typography>
+                  <Typography
+                    className="metric-value"
+                    component="p"
+                    variant="h6"
+                  >
+                    {stats.highScore}
                   </Typography>
                 </Stack>
               </Panel>
