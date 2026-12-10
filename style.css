@@ -172,6 +172,34 @@ body {
   aspect-ratio: 1 / 2;
   border-radius: 14px;
   image-rendering: pixelated;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.touch-controls {
+  display: none;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--board-border);
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.touch-btn {
+  min-height: 48px !important;
+  border-radius: 12px !important;
+  font-size: 1.05rem !important;
+  font-weight: 800 !important;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.touch-btn:active {
+  transform: scale(0.94);
 }
 
 .board-message {
@@ -217,6 +245,12 @@ body {
 
   .board-frame {
     width: min(100%, 340px);
+  }
+}
+
+@media (max-width: 900px), (pointer: coarse) {
+  .touch-controls {
+    display: grid;
   }
 }
 

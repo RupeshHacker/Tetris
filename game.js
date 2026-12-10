@@ -156,6 +156,14 @@ export function createGame({
     lockPiece();
   }
 
+  function softDropStep() {
+    if (collides(piece.matrix, piece.x, piece.y + 1)) return false;
+    piece.y++;
+    score++;
+    updateStats();
+    return true;
+  }
+
   function lockPiece() {
     merge();
     clearLines();
@@ -397,11 +405,7 @@ export function createGame({
         tryMove(1);
         break;
       case "ArrowDown":
-        if (!collides(piece.matrix, piece.x, piece.y + 1)) {
-          piece.y++;
-          score++;
-          updateStats();
-        }
+        softDropStep();
         break;
       case "ArrowUp":
       case "x":
@@ -424,6 +428,26 @@ export function createGame({
     if (!gameOver) setPaused(!paused);
   }
 
+  const canAct = () => !paused && !gameOver && active;
+
+  const actions = {
+    move: (dx) => {
+      if (canAct()) tryMove(dx);
+    },
+    rotate: () => {
+      if (canAct()) tryRotate();
+    },
+    softDrop: () => {
+      if (canAct()) softDropStep();
+    },
+    hardDrop: () => {
+      if (canAct()) hardDrop();
+    },
+    hold: () => {
+      if (canAct()) hold();
+    },
+  };
+
   document.addEventListener("keydown", handleKeyDown);
   reset();
   animationFrame = requestAnimationFrame((t) => {
@@ -434,6 +458,7 @@ export function createGame({
   return {
     reset,
     togglePause,
+    ...actions,
     redraw() {
       draw();
       drawHold();
