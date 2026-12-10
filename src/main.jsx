@@ -137,15 +137,15 @@ function TouchControls({ gameRef }) {
         repeat
       />
       <TouchButton
+        ariaLabel="Rotate"
+        label="⟳"
+        onPress={() => game()?.rotate()}
+      />
+      <TouchButton
         ariaLabel="Soft drop"
         label="▼"
         onPress={() => game()?.softDrop()}
         repeat
-      />
-      <TouchButton
-        ariaLabel="Rotate"
-        label="⟳"
-        onPress={() => game()?.rotate()}
       />
       <TouchButton
         ariaLabel="Hard drop"
@@ -339,7 +339,7 @@ function App() {
                 </Stack>
               </Panel>
 
-              <Panel title="Keyboard">
+              <Panel className="keyboard-panel" title="Keyboard">
                 <Stack divider={<Divider flexItem />} spacing={1}>
                   <KeyHint keys={["←", "→"]} label="Move" />
                   <KeyHint keys={["↓"]} label="Soft drop" />
@@ -399,7 +399,7 @@ function App() {
                   width="80"
                 />
               </Panel>
-              <Panel title="Scoring">
+              <Panel className="scoring-panel" title="Scoring">
                 <Stack spacing={1}>
                   <KeyHint keys={["1"]} label="Single" />
                   <KeyHint keys={["3"]} label="Double" />
